@@ -1,6 +1,6 @@
 # Today's Weather
 
-A small, cross-platform desktop GUI app written in Rust using [`eframe` / `egui`](https://github.com/emilk/egui) and the free [Open-Meteo](https://open-meteo.com/) APIs (no API key required).
+A small, cross-platform desktop GUI app written in Rust using [`eframe` / `egui`](https://github.com/emilk/egui) and the free [Open-Meteo](https://open-meteo.com/) APIs (no API key required) under the CC BY 4.0 data licence.
 
 ## Features
 
