@@ -639,18 +639,18 @@ impl WeatherApp {
                                             .strong()
                                             .color(TEXT_PRIMARY),
                                     );
-                                    if *title == "Pressure" {
-                                        if let Some((direction, _)) = pressure_trend {
-                                            let (rect, _) = ui.allocate_exact_size(
-                                                Vec2::new(14.0, 17.0),
-                                                Sense::hover(),
-                                            );
-                                            draw_pressure_trend(
-                                                ui.painter(),
-                                                rect,
-                                                direction,
-                                            );
-                                        }
+                                    if *title == "Pressure"
+                                        && let Some((direction, _)) = pressure_trend
+                                    {
+                                        let (rect, _) = ui.allocate_exact_size(
+                                            Vec2::new(14.0, 17.0),
+                                            Sense::hover(),
+                                        );
+                                        draw_pressure_trend(
+                                            ui.painter(),
+                                            rect,
+                                            direction,
+                                        );
                                     }
                                 });
                                 ui.label(RichText::new(note).size(11.0).color(TEXT_SECONDARY));
