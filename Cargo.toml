@@ -1,0 +1,41 @@
+[package]
+name = "weather-app"
+version = "0.1.0"
+edition = "2024"
+description = "Cross-platform desktop GUI app showing today's weather forecast from Open-Meteo"
+
+[dependencies]
+# Cross-platform immediate-mode GUI framework.
+# Disabling defaults drops `wgpu` in favor of the lighter, faster-compiling `glow` (OpenGL) backend.
+# `wayland` and `x11` are Linux-only backends and are automatically ignored on Windows/macOS.
+eframe = { version = "0.38.1", default-features = false, features = [
+    "accesskit",
+    "clipboard",
+    "default_fonts",
+    "glow",
+    "links",
+    "wayland",
+    "x11",
+] }
+
+# Lightweight blocking HTTP client (no async runtime such as Tokio required).
+# Uses `rustls-no-provider` + bundled Mozilla root certificates (`rustls-webpki-roots`)
+# so TLS works identically across Windows, Linux, and macOS without OpenSSL dev headers.
+ureq = { version = "3.6.1", default-features = false, features = [
+    "gzip",
+    "rustls-no-provider",
+    "rustls-webpki-roots",
+] }
+
+# Supplies the `ring` cryptographic backend for `ureq`'s rustls TLS configuration.
+# Chosen over `aws-lc-rs` to avoid requiring CMake/NASM when compiling on Windows.
+rustls = { version = "0.23", default-features = false, features = [
+    "logging",
+    "ring",
+    "std",
+    "tls12",
+] }
+
+# JSON deserialization for Open-Meteo geocoding and forecast API responses.
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
